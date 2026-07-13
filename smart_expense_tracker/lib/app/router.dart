@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
 import '../core/constants/app_routes.dart';
+
 import '../features/splash/presentation/pages/splash_page.dart';
 import '../features/authentication/presentation/pages/login_page.dart';
 import '../features/authentication/presentation/pages/register_page.dart';
@@ -12,40 +13,38 @@ class AppRouter {
   AppRouter._();
 
   static final GoRouter router = GoRouter(
-    initialLocation: '/',
+    initialLocation: AppRoutes.splash,
 
     routes: [
-
       GoRoute(
-        path: '/',
+        path: AppRoutes.splash,
         builder: (context, state) => const SplashPage(),
       ),
 
       GoRoute(
-        path: AppRoutes.login
+        path: AppRoutes.login,
         builder: (context, state) => const LoginPage(),
       ),
 
       GoRoute(
-        path: '/register',
+        path: AppRoutes.register,
         builder: (context, state) => const RegisterPage(),
       ),
 
       GoRoute(
-        path: '/mode-selection',
+        path: AppRoutes.modeSelection,
         builder: (context, state) => const ModeSelectionPage(),
       ),
 
       GoRoute(
-        path: '/family-dashboard',
+        path: AppRoutes.familyDashboard,
         builder: (context, state) => const FamilyDashboardPage(),
       ),
 
       GoRoute(
-        path: '/retail-dashboard',
+        path: AppRoutes.retailDashboard,
         builder: (context, state) => const RetailDashboardPage(),
       ),
-
     ],
   );
 }
