@@ -7,9 +7,11 @@ class AppStrings {
 
   static const register = "Register";
 
-  static const family = "Family";
+  static const email = "Email Address";
 
-  static const retail = "Retail Shop";
+  static const password = "Password";
 
-  static const modeSelection = "Select App Mode";
+  static const createAccount = "Create Account";
+
+  static const forgotPassword = "Forgot Password?";
 }
