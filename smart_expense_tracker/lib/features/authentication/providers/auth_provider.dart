@@ -1,31 +1,15 @@
+// =========================================================
+// Smart Expense Tracker
+// File : auth_provider.dart
+// Module : Authentication
+// =========================================================
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final authProvider =
-NotifierProvider<AuthNotifier, AuthState>(AuthNotifier.new);
+import '../data/repositories/auth_repository.dart';
 
-class AuthNotifier extends Notifier<AuthState> {
-  @override
-  AuthState build() {
-    return const AuthState();
-  }
+final authRepositoryProvider = Provider<AuthRepository>((ref) {
+  return AuthRepository();
+});
 
-  void setLoading(bool value) {
-    state = state.copyWith(isLoading: value);
-  }
-}
-
-class AuthState {
-  final bool isLoading;
-
-  const AuthState({
-    this.isLoading = false,
-  });
-
-  AuthState copyWith({
-    bool? isLoading,
-  }) {
-    return AuthState(
-      isLoading: isLoading ?? this.isLoading,
-    );
-  }
-}
+final authLoadingProvider = StateProvider<bool>((ref) => false);
