@@ -3,15 +3,19 @@ import '../../../../core/utils/validators.dart';
 import '../../../../shared/widgets/app_logo.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/primary_button.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-class LoginPage extends StatefulWidget {
+import '../../providers/auth_provider.dart';
+import '../../../../core/constants/app_routes.dart';
+class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
 
   @override
-  State<LoginPage> createState() => _LoginPageState();
+  ConsumerState<LoginPage> createState() => _LoginPageState();
 }
 
-class _LoginPageState extends State<LoginPage> {
+class _LoginPageState extends ConsumerState<LoginPage> {
   final _formKey = GlobalKey<FormState>();
 
   final TextEditingController _emailController =
@@ -29,13 +33,34 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  void _login() {
-    if (_formKey.currentState!.validate()) {
+  Future<void> _login() async {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
+    ref.read(authLoadingProvider.notifier).state = true;
+
+    try {
+      final repository = ref.read(authRepositoryProvider);
+
+      await repository.signIn(
+        email: _emailController.text,
+        password: _passwordController.text,
+      );
+
+      if (!mounted) return;
+
+      context.go(AppRoutes.modeSelection);
+    } catch (e) {
+      if (!mounted) return;
+
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Validation Successful'),
+        SnackBar(
+          content: Text(e.toString()),
         ),
       );
+    } finally {
+      ref.read(authLoadingProvider.notifier).state = false;
     }
   }
 
@@ -97,9 +122,9 @@ class _LoginPageState extends State<LoginPage> {
 
                     PrimaryButton(
                       text: 'Login',
+                      isLoading: ref.watch(authLoadingProvider),
                       onPressed: _login,
                     ),
-
                     const SizedBox(height: 20),
 
                     TextButton(

@@ -1,17 +1,32 @@
+// ==========================================================
+// Smart Expense Tracker
+// File : app_strings.dart
+// Module : Core
+// Purpose : Global Application Strings
+// ==========================================================
+
 class AppStrings {
   AppStrings._();
 
-  static const appName = "Smart Expense Tracker";
+  static const appName = 'Smart Expense Tracker';
 
-  static const login = "Login";
+  static const familyMode = 'Family Mode';
 
-  static const register = "Register";
+  static const retailMode = 'Retail Mode';
 
-  static const email = "Email Address";
+  static const totalIncome = 'Total Income';
 
-  static const password = "Password";
+  static const totalExpense = 'Total Expense';
 
-  static const createAccount = "Create Account";
+  static const balance = 'Available Balance';
 
-  static const forgotPassword = "Forgot Password?";
+  static const monthlyTarget = 'Monthly Target';
+
+  static const addExpense = 'Add Expense';
+
+  static const addIncome = 'Add Income';
+
+  static const reports = 'Reports';
+
+  static const settings = 'Settings';
 }
